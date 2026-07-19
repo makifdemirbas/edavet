@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- [ÖZELLEŞTİRİLEBİLİR ALAN: Tarayıcı Sekme Başlığı] -->
+    <title>Zeynep ve Ahmet - Evleniyoruz!</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: 
+         Jost: Çok modern ve temiz sans-serif (küçük başlıklar ve detaylar için).
+         Playfair Display: Zarif ve lüks serif (metinler ve alt başlıklar için).
+         Alex Brush: Modern, akıcı ve romantik el yazısı (isimler için). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Jost', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        script: ['Alex Brush', 'cursive'],
+                    },
+                    colors: {
+                        // Yeni Modern Palet: Adaçayı Yeşili (Sage Green) ve Şampanya
+                        envelope: {
+                            base: '#2C3E35', // Derin adaçayı
+                            light: '#3A4E44',
+                            dark: '#1E2A24',
+                        },
+                        card: {
+                            bg: '#FDFBF7', // Sıcak inci beyazı
+                            surface: '#FFFFFF', // Saf beyaz kartlar
+                        },
+                        accent: {
+                            champagne: '#C5A880', // Modern şampanya altını
+                            champagneLight: '#E6D5C3',
+                        },
+                        text: {
+                            main: '#2C332F', // Çok koyu yeşil/gri
+                            muted: '#7A827D', // Yumuşak gri
+                        }
+                    },
+                    boxShadow: {
+                        'luxury': '0 30px 60px -15px rgba(0, 0, 0, 0.3), 0 0 40px rgba(197, 168, 128, 0.15)',
+                        'modern-card': '0 10px 40px -10px rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Arka plan - Derin botanik yeşil gradyan */
+        .premium-bg {
+            background-color: #1a251f;
+            background-image: radial-gradient(circle at 50% 50%, #2a3c33 0%, #151e19 100%);
+        }
+
+        /* Zarif kağıt dokusu */
+        .paper-texture {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+
+        /* Davetiye çıkış animasyonu */
+        @keyframes revealLetter {
+            0% { opacity: 0; transform: translateY(60px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-reveal {
+            animation: revealLetter 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Zarf kapak animasyonu */
+        .flap-transition {
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .envelope-wrapper {
+            perspective: 1500px;
+        }
+
+        /* Mum mühür kırılma animasyonu */
+        @keyframes sealBreak {
+            0% { transform: translate(-50%, -50%) scale(1) rotate(0); opacity: 1; }
+            20% { transform: translate(-50%, -50%) scale(1.1) rotate(5deg); opacity: 1; } /* Çatlama öncesi gerilim */
+            40% { transform: translate(-50%, -50%) scale(0.9) rotate(-5deg); opacity: 0.8; filter: blur(1px); } /* İlk çatlak */
+            100% { transform: translate(-50%, -50%) scale(2) rotate(15deg); opacity: 0; filter: blur(10px); } /* Parçalanma ve yok oluş */
+        }
+
+        .seal-broken {
+            animation: sealBreak 0.8s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards; /* Patlama efekti için cubic-bezier */
+            pointer-events: none; /* Kırıldıktan sonra tıklanamasın */
+        }
+
+        /* Etkinlik kartları hover efekti (Modern & Yumuşak) */
+        .event-card {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .event-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -10px rgba(197, 168, 128, 0.15);
+            border-color: rgba(197, 168, 128, 0.4);
+        }
+
+        /* Seçim rengi */
+        ::selection {
+            background-color: #C5A880;
+            color: #fff;
+        }
+
+        /* İnce Scrollbar (Modern Tarayıcılar İçin) */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a251f; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3A4E44; 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C5A880; 
+        }
+
+        /* ÖRNEKTİR Filigranı (Watermark) - Tek ve Sabit Merkezli */
+        .watermark-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none; /* Tıklamaları engellemesini önler */
+            z-index: 9999; /* Tüm elementlerin en üstünde görünmesini sağlar */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .watermark-overlay::after {
+            content: 'ÖRNEKTİR';
+            font-family: 'Jost', sans-serif;
+            font-weight: bold;
+            font-size: clamp(5rem, 15vw, 12rem); /* Ekrana göre devasa ama duyarlı boyut */
+            color: rgba(197, 168, 128, 0.20); /* Hafif saydam şampanya rengi */
+            transform: rotate(-35deg);
+            letter-spacing: 0.15em;
+            white-space: nowrap;
+            user-select: none; /* Metnin seçilmesini engeller */
+        }
+    </style>
+</head>
+
+<body class="premium-bg min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-8 overflow-hidden font-sans text-text-main" id="body-container">
+
+    <!-- FİLİGRAN KATMANI -->
+    <div class="watermark-overlay"></div>
+
+    <!-- ZARF EKRANI (AÇILIŞ) -->
+    <div id="envelope-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm transition-all duration-1000 ease-in-out">
+        
+        <div class="envelope-wrapper relative w-[90vw] max-w-[600px] aspect-[1.4] cursor-pointer group" id="envelope">
+            <!-- Zarfın İçi -->
+            <div class="absolute inset-0 bg-envelope-dark rounded-xl shadow-inner"></div>
+
+            <!-- İçerideki Davetiye (Hafif görünen kısım) -->
+            <div id="peeking-letter" class="absolute left-6 right-6 bottom-0 h-full bg-card-bg rounded-t-xl transition-all duration-1000 ease-in-out opacity-0 translate-y-12 flex flex-col items-center pt-8 border-t border-accent-champagne/40">
+                <div class="font-script text-4xl sm:text-5xl text-accent-champagne mt-2 flex items-center justify-center gap-2 w-full px-4 text-center whitespace-nowrap">
+                    <span>Z</span> <span class="font-serif italic text-2xl sm:text-3xl lowercase">ve</span> <span>A</span>
+                </div>
+            </div>
+
+            <!-- Sol Kanat -->
+            <div class="absolute inset-0 bg-envelope-light rounded-xl shadow-[5px_0_15px_rgba(0,0,0,0.2)]" style="clip-path: polygon(0 0, 50% 50%, 0 100%);"></div>
+            <!-- Sağ Kanat -->
+            <div class="absolute inset-0 bg-envelope-light rounded-xl shadow-[-5px_0_15px_rgba(0,0,0,0.2)]" style="clip-path: polygon(100% 0, 50% 50%, 100% 100%);"></div>
+            <!-- Alt Kanat -->
+            <div class="absolute inset-0 bg-envelope-base rounded-xl shadow-[0_-5px_15px_rgba(0,0,0,0.15)]" style="clip-path: polygon(0 100%, 50% 48%, 100% 100%); z-index: 5;"></div>
+
+            <!-- Üst Kanat -->
+            <div id="top-flap" class="absolute top-0 left-0 w-full h-[65%] bg-envelope-light origin-top flap-transition z-10 drop-shadow-xl rounded-t-xl" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+
+            <!-- Mum Mühür (Şampanya Altını) -->
+            <div id="wax-seal" class="absolute top-[50%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-gradient-to-br from-[#E6D5C3] to-[#B39369] rounded-full flex items-center justify-center shadow-[0_10px_25px_rgba(0,0,0,0.4)] z-20 transition-all duration-500 group-hover:scale-105 origin-center">
+                <div class="w-20 h-20 border border-white/30 rounded-full flex items-center justify-center bg-black/5 px-2">
+                    <!-- Otomatik sığdırma ve profesyonel görünüm için monogram yapısı -->
+                    <div class="font-script text-white drop-shadow-md flex items-center justify-center gap-1.5 w-full text-center">
+                        <span class="text-[2rem] leading-none">Z</span>
+                        <span class="font-serif italic text-sm lowercase mt-1 opacity-90">ve</span>
+                        <span class="text-[2rem] leading-none">A</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tıklama Yönergesi -->
+            <div id="click-text" class="absolute -bottom-24 left-1/2 transform -translate-x-1/2 font-sans text-xs sm:text-sm tracking-[0.3em] text-accent-champagne animate-pulse whitespace-nowrap transition-opacity duration-300 bg-black/40 px-6 py-2 rounded-full backdrop-blur-md">
+                AÇMAK İÇİN MÜHRE DOKUNUN
+            </div>
+        </div>
+    </div>
+
+    <!-- ASIL DAVETİYE (BAŞLANGIÇTA GİZLİ) -->
+    <main id="main-letter" class="w-full max-w-5xl bg-card-bg shadow-luxury rounded-2xl sm:rounded-3xl relative z-10 hidden paper-texture my-8 border border-white/50">
+        
+        <!-- Modern Çerçeve Çizgileri -->
+        <div class="absolute inset-4 sm:inset-6 md:inset-8 border border-accent-champagne/20 rounded-xl sm:rounded-2xl pointer-events-none"></div>
+
+        <div class="p-10 sm:p-16 md:p-24 relative flex flex-col items-center w-full">
+            
+            <!-- Başlık / Davet Cümlesi -->
+            <p class="font-sans text-xs sm:text-sm tracking-[0.4em] sm:tracking-[0.5em] uppercase text-text-muted mb-10 text-center">
+                <!-- [ÖZELLEŞTİRİLEBİLİR ALAN: Üst Başlık] -->
+                Birlikte Yeni Bir Hayata
+            </p>
+
+            <!-- İsimler -->
+            <div class="text-center mb-12 flex flex-col items-center w-full">
+                <!-- [ÖZELLEŞTİRİLEBİLİR ALAN: Gelin Adı] -->
+                <h1 class="font-script text-7xl sm:text-8xl md:text-[8rem] text-text-main leading-none drop-shadow-sm">
+                    Zeynep
+                </h1>
+                
+                <div class="flex items-center gap-6 my-4">
+                    <div class="h-px w-16 sm:w-24 bg-gradient-to-r from-transparent to-accent-champagne"></div>
+                    <span class="font-serif text-3xl sm:text-4xl text-accent-champagne italic">ve</span>
+                    <div class="h-px w-16 sm:w-24 bg-gradient-to-l from-transparent to-accent-champagne"></div>
+                </div>
+                
+                <!-- [ÖZELLEŞTİRİLEBİLİR ALAN: Damat Adı] -->
+                <h1 class="font-script text-7xl sm:text-8xl md:text-[8rem] text-text-main leading-none drop-shadow-sm">
+                    Ahmet
+                </h1>
+            </div>
+
+            <!-- Ana Davet Metni -->
+            <p class="text-lg sm:text-xl leading-[1.8] text-text-main/80 max-w-2xl mx-auto text-center mb-16 font-serif italic">
+                <!-- [ÖZELLEŞTİRİLEBİLİR ALAN: Davet Metni] -->
+                "Hayatımızı birleştirdiğimiz bu en mutlu günümüzde, sevincimizi paylaşmak üzere siz değerli ailemizi ve dostlarımızı yanımızda görmekten onur duyarız."
+            </p>
+
+            <!-- AİLE BİLGİLERİ VE İLETİŞİM (Modern Grid Düzeni) -->
+            <div class="w-full max-w-3xl grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-8 md:gap-12 items-center mb-20 px-4">
+                
+                <!-- Gelin Ailesi -->
+                <div class="text-center md:text-right flex flex-col md:items-end group">
+                    <h3 class="font-serif text-xl sm:text-2xl text-text-main mb-2">
+                        <!-- [ÖZELLEŞTİRİLEBİLİR ALAN: Gelin Anne, Baba] -->
+                        Ayşe ve Mehmet Yılmaz
+                    </h3>
+                    <a href="tel:+905000000000" class="inline-flex items-center gap-2 font-sans text-sm tracking-widest text-text-muted hover:text-accent-champagne transition-colors">
+                        <i class="fa-solid fa-phone text-accent-champagne/70 text-xs"></i>
+                        <!-- [ÖZELLEŞTİRİLEBİLİR ALAN: Gelin Ailesi Telefon] -->
+                        0500 000 00 00
+                    </a>
+                </div>
+
+                <!-- Ayırıcı -->
+                <div class="flex justify-center items-center h-full hidden md:flex">
+                    <div class="w-px h-16 bg-accent-champagne/30"></div>
+                </div>
+                <!-- Mobil Ayırıcı -->
+                <div class="flex justify-center md:hidden">
+                    <div class="w-16 h-px bg-accent-champagne/30"></div>
+                </div>
+
+                <!-- Damat Ailesi -->
+                <div class="text-center md:text-left flex flex-col md:items-start group">
+                    <h3 class="font-serif text-xl sm:text-2xl text-text-main mb-2">
+                        <!-- [ÖZELLEŞTİRİLEBİLİR ALAN: Damat Anne, Baba] -->
+                        Fatma ve Ali Demir
+                    </h3>
+                    <a href="tel:+905000000000" class="inline-flex items-center gap-2 font-sans text-sm tracking-widest text-text-muted hover:text-accent-champagne transition-colors">
+                        <i class="fa-solid fa-phone text-accent-champagne/70 text-xs"></i>
+                        <!-- [ÖZELLEŞTİRİLEBİLİR ALAN: Damat Ailesi Telefon] -->
+                        0500 000 00 00
+                    </a>
+                </div>
+            </div>
+
+            <!-- ETKİNLİK PROGRAMI (GELENEKSEL KONYA AKIŞI) -->
+            <div class="w-full">
+                <div class="flex flex-col items-center mb-10">
+                    <h2 class="font-sans text-sm tracking-[0.4em] uppercase text-accent-champagne mb-4">Program</h2>
+                    <div class="w-12 h-px bg-accent-champagne/50"></div>
+                </div>
+                
+                <!-- Mobilde 1, Tablette 2, Masaüstünde 3 Sütunlu Grid (6 Kart için Esnek) -->
+                <div class="flex flex-wrap justify-center gap-6 sm:gap-8 w-full">
+                    
+                    <!-- KART 1: NİŞAN -->
+                    <div class="event-card bg-card-surface border border-accent-champagne/10 p-8 sm:p-10 rounded-2xl shadow-modern-card flex flex-col items-center text-center relative overflow-hidden group w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)]">
+                        <div class="w-14 h-14 rounded-full bg-accent-champagne/10 text-accent-champagne flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
+                            <i class="fa-solid fa-gem text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-text-main mb-5">Nişan</h3>
+                        <div class="space-y-3 font-sans text-sm text-text-muted">
+                            <p class="flex justify-center items-center gap-2"><i class="fa-regular fa-calendar text-accent-champagne/60"></i> 10 Ağustos Cumartesi</p>
+                            <p class="flex justify-center items-center gap-2"><i class="fa-regular fa-clock text-accent-champagne/60"></i> 19:00</p>
+                            <div class="w-10 h-px bg-accent-champagne/20 mx-auto my-4"></div>
+                            <p class="font-medium text-text-main text-base">Bizim Bahçe Kır Alanı</p>
+                            <p>Meram, Konya</p>
+                        </div>
+                    </div>
+
+                    <!-- KART 2: KINA -->
+                    <div class="event-card bg-card-surface border border-accent-champagne/10 p-8 sm:p-10 rounded-2xl shadow-modern-card flex flex-col items-center text-center relative overflow-hidden group w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)]">
+                        <div class="w-14 h-14 rounded-full bg-accent-champagne/10 text-accent-champagne flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
+                            <i class="fa-solid fa-moon text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-text-main mb-5">Kına Gecesi</h3>
+                        <div class="space-y-3 font-sans text-sm text-text-muted">
+                            <p class="flex justify-center items-center gap-2"><i class="fa-regular fa-calendar text-accent-champagne/60"></i> 23 Eylül Cuma</p>
+                            <p class="flex justify-center items-center gap-2"><i class="fa-regular fa-clock text-accent-champagne/60"></i> 19:30</p>
+                            <div class="w-10 h-px bg-accent-champagne/20 mx-auto my-4"></div>
+                            <p class="font-medium text-text-main text-base">Geleneksel Konya Konağı</p>
+                            <p>Karatay, Konya</p>
+                        </div>
+                    </div>
+
+                    <!-- KART 3: GELENEKSEL DÜĞÜN PİLAVI -->
+                    <div class="event-card bg-card-surface border border-accent-champagne/10 p-8 sm:p-10 rounded-2xl shadow-modern-card flex flex-col items-center text-center relative overflow-hidden group w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)]">
+                        <div class="w-14 h-14 rounded-full bg-accent-champagne/10 text-accent-champagne flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
+                            <i class="fa-solid fa-bowl-rice text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-text-main mb-5">Yemek</h3>
+                        <div class="space-y-3 font-sans text-sm text-text-muted">
+                            <p class="flex justify-center items-center gap-2"><i class="fa-regular fa-calendar text-accent-champagne/60"></i> 25 Eylül Pazar</p>
+                            <p class="flex justify-center items-center gap-2"><i class="fa-regular fa-clock text-accent-champagne/60"></i> 09:00 - 13:30</p>
+                            <div class="w-10 h-px bg-accent-champagne/20 mx-auto my-4"></div>
+                            <p class="font-medium text-text-main text-base">Öncü Düğün Salonu Tesisleri</p>
+                            <p>Karatay, Konya</p>
+                        </div>
+                    </div>
+
+                    <!-- KART 4: GELİN ALMA -->
+                    <div class="event-card bg-card-surface border border-accent-champagne/10 p-8 sm:p-10 rounded-2xl shadow-modern-card flex flex-col items-center text-center relative overflow-hidden group w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)]">
+                        <div class="w-14 h-14 rounded-full bg-accent-champagne/10 text-accent-champagne flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
+                            <i class="fa-solid fa-car-side text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-text-main mb-5">Gelin Alma</h3>
+                        <div class="space-y-3 font-sans text-sm text-text-muted">
+                            <p class="flex justify-center items-center gap-2"><i class="fa-regular fa-calendar text-accent-champagne/60"></i> 25 Eylül Pazar</p>
+                            <p class="flex justify-center items-center gap-2"><i class="fa-regular fa-clock text-accent-champagne/60"></i> 14:30</p>
+                            <div class="w-10 h-px bg-accent-champagne/20 mx-auto my-4"></div>
+                            <p class="font-medium text-text-main text-base">Kız Evi (Konvoy ile)</p>
+                            <p>Selçuklu, Konya</p>
+                        </div>
+                    </div>
+
+                    <!-- KART 5: NİKAH MERASİMİ -->
+                    <div class="event-card bg-card-surface border border-accent-champagne/10 p-8 sm:p-10 rounded-2xl shadow-modern-card flex flex-col items-center text-center relative overflow-hidden group w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)]">
+                        <div class="w-14 h-14 rounded-full bg-accent-champagne/10 text-accent-champagne flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
+                            <i class="fa-solid fa-pen-fancy text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-text-main mb-5">Nikah Merasimi</h3>
+                        <div class="space-y-3 font-sans text-sm text-text-muted">
+                            <p class="flex justify-center items-center gap-2"><i class="fa-regular fa-calendar text-accent-champagne/60"></i> 25 Eylül Pazar</p>
+                            <p class="flex justify-center items-center gap-2"><i class="fa-regular fa-clock text-accent-champagne/60"></i> 16:30</p>
+                            <div class="w-10 h-px bg-accent-champagne/20 mx-auto my-4"></div>
+                            <p class="font-medium text-text-main text-base">Selçuklu Evlendirme Dairesi</p>
+                            <p>Selçuklu, Konya</p>
+                        </div>
+                    </div>
+
+                    <!-- KART 6: DÜĞÜN EĞLENCESİ -->
+                    <div class="event-card bg-card-surface border border-accent-champagne/10 p-8 sm:p-10 rounded-2xl shadow-modern-card flex flex-col items-center text-center relative overflow-hidden group w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)]">
+                        <div class="w-14 h-14 rounded-full bg-accent-champagne/10 text-accent-champagne flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
+                            <i class="fa-solid fa-music text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-text-main mb-5">Düğün</h3>
+                        <div class="space-y-3 font-sans text-sm text-text-muted">
+                            <p class="flex justify-center items-center gap-2"><i class="fa-regular fa-calendar text-accent-champagne/60"></i> 25 Eylül Pazar</p>
+                            <p class="flex justify-center items-center gap-2"><i class="fa-regular fa-clock text-accent-champagne/60"></i> 19:30</p>
+                            <div class="w-10 h-px bg-accent-champagne/20 mx-auto my-4"></div>
+                            <p class="font-medium text-text-main text-base">Selçuklu Kongre Merkezi (SKM)</p>
+                            <p>Selçuklu, Konya</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- EV ADRESLERİMİZ (EN ALTTA, KART TASARIMI) -->
+            <div class="w-full mt-16">
+                <div class="flex flex-col items-center mb-10">
+                    <h2 class="font-sans text-sm tracking-[0.4em] uppercase text-accent-champagne mb-4">Ev Adreslerimiz</h2>
+                    <div class="w-12 h-px bg-accent-champagne/50"></div>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-6 sm:gap-8 w-full max-w-4xl mx-auto">
+                    
+                    <!-- KIZ EVİ ADRESİ -->
+                    <div class="event-card bg-card-surface border border-accent-champagne/10 p-8 sm:p-10 rounded-2xl shadow-modern-card flex flex-col items-center text-center relative overflow-hidden group w-full md:w-[calc(50%-1rem)]">
+                        <div class="w-14 h-14 rounded-full bg-accent-champagne/10 text-accent-champagne flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
+                            <i class="fa-solid fa-house-chimney-window text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-text-main mb-5">Kız Evi</h3>
+                        <div class="space-y-3 font-sans text-sm text-text-muted">
+                            <p class="font-medium text-text-main text-base">Yılmaz Ailesi Konutu</p>
+                            <div class="w-10 h-px bg-accent-champagne/20 mx-auto my-4"></div>
+                            <p>Yazır Mahallesi, Şafak Caddesi</p>
+                            <p>Begonya Apartmanı, No: 42 D: 5</p>
+                            <p class="text-accent-champagne font-medium mt-2">Selçuklu, Konya</p>
+                        </div>
+                    </div>
+
+                    <!-- ERKEK EVİ ADRESİ -->
+                    <div class="event-card bg-card-surface border border-accent-champagne/10 p-8 sm:p-10 rounded-2xl shadow-modern-card flex flex-col items-center text-center relative overflow-hidden group w-full md:w-[calc(50%-1rem)]">
+                        <div class="w-14 h-14 rounded-full bg-accent-champagne/10 text-accent-champagne flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500">
+                            <i class="fa-solid fa-house-user text-xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-text-main mb-5">Erkek Evi</h3>
+                        <div class="space-y-3 font-sans text-sm text-text-muted">
+                            <p class="font-medium text-text-main text-base">Demir Ailesi Konutu</p>
+                            <div class="w-10 h-px bg-accent-champagne/20 mx-auto my-4"></div>
+                            <p>Alavardı Mahallesi, Fatih Caddesi</p>
+                            <p>Lalezar Sitesi, No: 12 A Blok</p>
+                            <p class="text-accent-champagne font-medium mt-2">Meram, Konya</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- AKSİYON BUTONLARI (Harita & LCV) -->
+            <div class="mt-16 w-full flex flex-col sm:flex-row items-center justify-center gap-5">
+                <!-- [ÖZELLEŞTİRİLEBİLİR ALAN: Harita Linki] href="#" kısmına google maps linkini yapıştırın -->
+                <a href="#" class="w-full sm:w-auto px-10 py-4 bg-transparent border border-accent-champagne text-text-main hover:bg-accent-champagne hover:text-white transition-all duration-300 rounded-full font-sans text-xs tracking-widest uppercase text-center group">
+                    <i class="fa-solid fa-map-location-dot mr-2 group-hover:-translate-y-1 transition-transform"></i> Konumları Gör
+                </a>
+                
+                <!-- [ÖZELLEŞTİRİLEBİLİR ALAN: LCV Linki] WhatsApp veya Form linki eklenebilir -->
+                <a href="#" class="w-full sm:w-auto px-10 py-4 bg-envelope-base text-white hover:bg-envelope-light transition-all duration-300 rounded-full font-sans text-xs tracking-widest uppercase text-center shadow-lg hover:shadow-xl group">
+                    <i class="fa-solid fa-envelope-open-text mr-2 group-hover:rotate-12 transition-transform"></i> LCV Bildir
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ENVELOPE INTERACTION SCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const envelope = document.getElementById('envelope');
+            const overlay = document.getElementById('envelope-overlay');
+            const topFlap = document.getElementById('top-flap');
+            const waxSeal = document.getElementById('wax-seal');
+            const peekingLetter = document.getElementById('peeking-letter');
+            const clickText = document.getElementById('click-text');
+            const mainLetter = document.getElementById('main-letter');
+            const bodyContainer = document.getElementById('body-container');
+            
+            let isOpened = false;
+
+            envelope.addEventListener('click', () => {
+                if(isOpened) return;
+                isOpened = true;
+
+                // 1. Mührü kır ve "Açmak için dokunun" yazısını gizle
+                waxSeal.classList.add('seal-broken'); // Kırılma animasyonunu başlat
+                clickText.style.opacity = '0';
+
+                // Animasyon zamanlamaları
+                const sealBreakTime = 300; // Mühür kırılmaya başladıktan ne kadar sonra kapak açılsın
+                const flapOpenTime = 400; // Kapak açılma süresi (CSS'ten)
+                const letterPeekTime = 300; // Kapak açıldıktan ne kadar sonra mektup yukarı çıksın
+
+                // 2. Zarfın kapağını aç (Mühür kırılma efekti başladıktan kısa bir süre sonra)
+                setTimeout(() => {
+                    topFlap.style.transform = 'rotateX(180deg)';
+                    topFlap.style.zIndex = '0';
+                }, sealBreakTime);
+
+                // 3. İçerideki mektubu biraz yukarı çıkar (Kapak açıldıktan sonra)
+                setTimeout(() => {
+                    peekingLetter.style.opacity = '1';
+                    peekingLetter.style.transform = 'translateY(-40px)';
+                }, sealBreakTime + flapOpenTime + letterPeekTime);
+
+                // 4. Zarfı ekrandan uzaklaştırarak yok et ve asıl davetiyeyi göster
+                const totalAnimationTime = sealBreakTime + flapOpenTime + letterPeekTime + 800; // Toplam süre + biraz bekleme
+
+                setTimeout(() => {
+                    overlay.style.transform = 'scale(1.1) translateY(-30px)';
+                    overlay.style.opacity = '0';
+                    
+                    // Asıl mektubu göster ve animasyonu tetikle
+                    mainLetter.classList.remove('hidden');
+                    mainLetter.classList.add('animate-reveal');
+                    
+                    // Body scroll kilidini aç
+                    bodyContainer.classList.remove('overflow-hidden');
+                    bodyContainer.style.overflowY = 'auto';
+                    bodyContainer.style.alignItems = 'flex-start'; // Scroll için yukarı daya
+
+                    // DOM'dan zarfı tamamen kaldır
+                    setTimeout(() => {
+                        overlay.remove();
+                    }, 1000);
+
+                }, totalAnimationTime);
+            });
+        });
+    </script>
+</body>
+</html>
